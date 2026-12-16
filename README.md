@@ -4,6 +4,38 @@
 
 Quantoom is an interactive quantum-computing workbench for education, research, and technical exploration. It combines visual circuit composition, step-by-step playback, Bloch-sphere inspection, statevector simulation, measurement, and round-trip Qiskit, Cirq, and Q# workflows.
 
+## Learning workspace / Περιβάλλον μελέτης
+
+The home page now contains 63 bilingual lessons across 8 subjects. Every lesson has a definition, an interactive example, a worked example, a checked numeric exercise, a conceptual exercise with a solution, and prerequisite links. The original circuit workbench is available at `/simulator`.
+
+Η αρχική σελίδα περιλαμβάνει πλέον 63 δίγλωσσα μαθήματα σε 8 θεματικές ενότητες. Κάθε μάθημα έχει ορισμό, διαδραστικό παράδειγμα, λυμένο παράδειγμα, αριθμητική άσκηση με έλεγχο, άσκηση κατανόησης με λύση και συνδέσμους στα προαπαιτούμενα. Το υπάρχον εργαστήριο κυκλωμάτων βρίσκεται στο `/simulator`.
+
+| Route | Content / Περιεχόμενο |
+| --- | --- |
+| `/` | Subjects and study progress / Ενότητες και πρόοδος μελέτης |
+| `/learn/trace` | Editable trace example / Διαδραστικό παράδειγμα ίχνους |
+| `/learn/partial-trace` | Select reduced matrix entries to inspect their source sums / Επιλογή στοιχείων ανηγμένου πίνακα και των αντίστοιχων αθροισμάτων |
+| `/learn/choi` | Channels, Kraus operators and unnormalized Choi matrices / Κανάλια, τελεστές Kraus και μη κανονικοποιημένοι πίνακες Choi |
+| `/glossary` | Searchable bilingual glossary and notation / Δίγλωσσο γλωσσάρι και συμβολισμοί |
+| `/simulator` | Existing circuit simulator / Υπάρχων προσομοιωτής κυκλωμάτων |
+
+Language and completed lessons are stored in the current browser. No account or API key is required. Mathematical controls calculate locally. The learning examples use root fidelity, base-2 logarithms, unnormalized Choi matrices, and explicit output/reference ordering. The half-diamond-distance lab is exact for its selected Pauli channels; it is not a general diamond-norm solver. The repetition-code lab demonstrates bit flips, not arbitrary QEC or a qLDPC decoder. Fock truncation displays the omitted probability instead of silently renormalizing it.
+
+Η γλώσσα και η ολοκλήρωση μαθημάτων αποθηκεύονται στον τρέχοντα browser. Δεν απαιτείται λογαριασμός ή κλειδί API. Οι υπολογισμοί γίνονται τοπικά. Χρησιμοποιούνται ριζική πιστότητα, λογάριθμοι βάσης 2, μη κανονικοποιημένοι πίνακες Choi και ρητή σειρά εξόδου/αναφοράς. Το εργαστήριο διαμαντικής απόστασης είναι ακριβές για τα επιλεγμένα κανάλια Pauli, όχι γενικός επιλυτής. Ο κώδικας επανάληψης δείχνει σφάλματα bit, όχι αυθαίρετη διόρθωση QEC ή αποκωδικοποίηση qLDPC. Η αποκοπή Fock εμφανίζει την παραλειπόμενη πιθανότητα.
+
+### Learning development
+
+```bash
+npm ci
+npm run test:learning
+npm run build
+npm run dev
+```
+
+Curriculum data lives in `lib/lessons.ts`, `lib/quantum-lessons.ts` and `lib/information-lessons.ts`. Each validated block has 14 lines and paired English/Greek content. `lib/learning-math.ts` contains the small complex-matrix engine; `components/learning/Labs.tsx` contains the interactive experiments. Curriculum tests validate translations, mathematical rendering and prerequisite cycles as well as numerical identities and physical edge cases.
+
+References: [Watrous, The Theory of Quantum Information](https://cs.uwaterloo.ca/~watrous/TQI/) and [IBM Quantum Learning](https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information). The supplied fundamentals notes determined the lesson coverage; explanations, examples and exercises are original teaching content.
+
 ## Ελληνικά
 
 ### Τι προσφέρει

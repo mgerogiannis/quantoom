@@ -23,6 +23,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Learning mathematics and curriculum checks
+        run: npm run test:learning
       - name: Production build
         run: npm run build
 
